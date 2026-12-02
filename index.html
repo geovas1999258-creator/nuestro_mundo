@@ -1,117 +1,371 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Nuestra Historia 💍🌎</title>
-  <style>
-    body {
-      margin: 0;
-      min-height: 100vh;
-      background: linear-gradient(135deg, #ff758c, #ff7eb3, #fad0c4);
-      font-family: Arial, sans-serif;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      padding: 15px;
-    }
-    .caja {
-      background: white;
-      width: 100%;
-      max-width: 450px;
-      border-radius: 22px;
-      padding: 25px 20px;
-      text-align: center;
-      box-shadow: 0 12px 35px rgba(0,0,0,0.2);
-      display: none;
-    }
-    h1 { color: #d62828; font-size: 1.5rem; margin-bottom: 10px; }
-    p { color: #444; line-height: 1.55; font-size: 1rem; margin-bottom: 14px; }
-    .btn {
-      background: #d62828;
-      color: white;
-      border: none;
-      padding: 12px 24px;
-      border-radius: 25px;
-      font-size: 1rem;
-      font-weight: bold;
-      cursor: pointer;
-      margin: 8px 4px;
-    }
-    .btn-gris { background: #e0e0e0; color: #333; }
-    .fotos { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 14px 0; }
-    .fotos img { width: 100%; height: 145px; object-fit: cover; border-radius: 10px; }
-    .foto-grande { width: 100%; height: 210px; object-fit: cover; border-radius: 12px; margin: 10px 0; }
-    .dato { background: #fff0f3; padding: 12px; border-radius: 12px; font-weight: bold; color: #d62828; margin: 12px 0; }
-    .lista { text-align: left; background: #fff8f9; padding: 10px 14px; border-radius: 10px; margin: 7px 0; border: 1px solid #ffd6de; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nuestra Historia ❤️</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #fff5f7;
+    color: #583b49;
+    overflow-x: hidden;
+}
+
+.page {
+    display: none;
+    min-height: 100vh;
+    padding: 45px 20px;
+    text-align: center;
+    animation: aparecer .8s ease;
+}
+
+.page.active {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+@keyframes aparecer {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+h1, h2 {
+    font-family: 'Playfair Display', serif;
+    color: #c04f78;
+    margin-bottom: 20px;
+}
+
+h1 { font-size: clamp(2.3rem, 7vw, 4rem); }
+h2 { font-size: clamp(2rem, 5vw, 2.8rem); }
+
+p {
+    line-height: 1.9;
+    max-width: 650px;
+    margin: 12px auto;
+}
+
+.subtitle {
+    font-size: 1.1rem;
+    color: #936779;
+}
+
+button {
+    border: none;
+    background: #d85f88;
+    color: white;
+    padding: 13px 28px;
+    border-radius: 30px;
+    font-size: 15px;
+    cursor: pointer;
+    margin: 15px 7px;
+    transition: .3s;
+    box-shadow: 0 5px 15px #d85f8840;
+}
+
+button:hover {
+    background: #ae416b;
+    transform: translateY(-3px);
+}
+
+.photo {
+    width: min(280px, 85vw);
+    height: 320px;
+    object-fit: cover;
+    border-radius: 18px;
+    box-shadow: 0 8px 25px #9e526044;
+    margin: 20px auto;
+}
+
+.gallery {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 18px;
+    margin: 25px auto;
+    max-width: 950px;
+}
+
+.gallery img {
+    width: min(230px, 80vw);
+    height: 250px;
+    object-fit: cover;
+    border: 8px solid white;
+    border-radius: 5px;
+    box-shadow: 0 5px 18px #00000018;
+    transform: rotate(-2deg);
+    transition: .3s;
+}
+
+.gallery img:nth-child(even) {
+    transform: rotate(2deg);
+}
+
+.gallery img:hover {
+    transform: rotate(0) scale(1.05);
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 18px;
+    max-width: 600px;
+    width: 100%;
+    margin: 15px auto;
+    box-shadow: 0 5px 25px #d85f8818;
+}
+
+.heart {
+    font-size: 65px;
+    animation: latido 1.5s infinite;
+}
+
+@keyframes latido {
+    50% { transform: scale(1.2); }
+}
+
+.timeline {
+    max-width: 600px;
+    width: 100%;
+    border-left: 3px solid #e8a2b9;
+    margin: 25px auto;
+    text-align: left;
+    padding-left: 25px;
+}
+
+.timeline-item {
+    margin-bottom: 30px;
+}
+
+.timeline-item h3 {
+    color: #c04f78;
+    margin-bottom: 5px;
+}
+
+footer {
+    color: #b17a8e;
+    margin-top: 30px;
+    font-size: 13px;
+}
+
+.floating {
+    position: fixed;
+    bottom: -30px;
+    animation: flotar 7s linear infinite;
+    pointer-events: none;
+    z-index: 5;
+}
+
+@keyframes flotar {
+    to { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+}
+
+.final-message {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    color: #c04f78;
+    margin: 25px;
+}
+</style>
 </head>
+
 <body>
 
-  <!-- PANTALLA 0: SOBRE -->
-  <div class="caja" id="p0" style="display: block; background: transparent; box-shadow: none;">
-    <h1 style="color: white; text-shadow: 0 2px 6px rgba(0,0,0,0.3);">Para mi futura esposa 💌💍</h1>
-    <div style="font-size: 95px; cursor: pointer; margin: 15px 0;" onclick="document.getElementById('p0').style.display='none'; document.getElementById('p1').style.display='block';">💌</div>
-    <button class="btn" style="background: white; color: #d62828; font-size: 1.15rem;" onclick="document.getElementById('p0').style.display='none'; document.getElementById('p1').style.display='block';">Abrir sorpresa ✨</button>
-  </div>
-
-  <!-- PANTALLA 1: EL COMIENZO -->
-  <div class="caja" id="p1">
-    <h1>Donde todo comenzó ❤️</h1>
-    <img src="foto1.jpg" class="foto-grande" alt="Foto 1">
-    <p>Desde el día que llegaste a mi vida, todo tiene más color. Cada segundo contigo vale oro.</p>
-    <div class="dato">Nuestra fecha especial: 14 de Febrero de 2024 ❤️</div>
-    <button class="btn" onclick="document.getElementById('p1').style.display='none'; document.getElementById('p2').style.display='block';">Siguiente capítulo ➡️</button>
-  </div>
-
-  <!-- PANTALLA 2: FOTOS JUNTOS -->
-  <div class="caja" id="p2">
-    <h1>Nuestros momentos 📸</h1>
-    <p>Cada foto guarda una risa, un abrazo y la certeza de que contigo soy feliz.</p>
-    <div class="fotos">
-      <img src="foto2.jpg" alt="Foto 2">
-      <img src="foto3.jpg" alt="Foto 3">
-      <img src="foto4.jpg" alt="Foto 4">
-      <img src="foto5.jpg" alt="Foto 5">
-    </div>
-    <button class="btn btn-gris" onclick="document.getElementById('p2').style.display='none'; document.getElementById('p1').style.display='block';">⬅️ Atrás</button>
-    <button class="btn" onclick="document.getElementById('p2').style.display='none'; document.getElementById('p3').style.display='block';">Continuar ➡️</button>
-  </div>
-
-  <!-- PANTALLA 3: NUESTRA BODA -->
-  <div class="caja" id="p3">
-    <h1>¡Ya mismo nos casamos! 💍🥂</h1>
-    <img src="foto6.jpg" class="foto-grande" alt="Foto 6">
-    <p>Mirar todo lo que hemos vivido me emociona, pero saber que <b>ya mismo nos vamos a casar</b> y que dirás <i>"Sí, acepto"</i> me llena el alma.</p>
-    <button class="btn btn-gris" onclick="document.getElementById('p3').style.display='none'; document.getElementById('p2').style.display='block';">⬅️ Atrás</button>
-    <button class="btn" onclick="document.getElementById('p3').style.display='none'; document.getElementById('p4').style.display='block';">Nuestro futuro ➡️</button>
-  </div>
-
-  <!-- PANTALLA 4: VIAJAR POR EL MUNDO -->
-  <div class="caja" id="p4">
-    <h1>Perdernos por el mundo de tu mano 🌎✈️</h1>
-    <p>Nuestra historia apenas empieza. Quiero que <b>viajemos, nos perdamos por el mundo de la mano</b> y cumplamos todo esto:</p>
-    <div class="lista">💍 Casarnos y celebrar nuestro amor</div>
-    <div class="lista">✈️ Viajar juntos y conocer nuevos países</div>
-    <div class="lista">🏡 Construir nuestro propio hogar</div>
-    <div class="lista">👵👴 Llegar a viejitos tomados de la mano</div>
-    <button class="btn btn-gris" onclick="document.getElementById('p4').style.display='none'; document.getElementById('p3').style.display='block';">⬅️ Atrás</button>
-    <button class="btn" onclick="document.getElementById('p4').style.display='none'; document.getElementById('p5').style.display='block';">Última página ➡️</button>
-  </div>
-
-  <!-- PANTALLA 5: PREGUNTA FINAL -->
-  <div class="caja" id="p5">
-    <h1>¿Lista para casarnos y recorrer el mundo juntos? 💍🌎</h1>
-    <p>Eres el amor de mi vida, mi futura esposa.</p>
-    <button class="btn" onclick="document.getElementById('si').style.display='block';">¡Sí, mil veces sí! 💖</button>
-    <button class="btn btn-gris" onmouseover="this.style.transform='translate('+ (Math.random()*120-60) +'px,'+ (Math.random()*80-40) +'px)'">No 😢</button>
-    <p id="si" style="display:none; color:#d62828; font-weight:bold; font-size:1.15rem; margin-top:15px;">
-      ¡Te amo infinito! Nos espera una vida entera de aventuras juntos 🥰💍✨
+<!-- PÁGINA 1 -->
+<section class="page active" id="p1">
+    <div class="heart">❤️</div>
+    <h1>Hola, mi niña bonita</h1>
+    <p class="subtitle">
+        He preparado algo especial para ti...
     </p>
-    <br>
-    <button class="btn btn-gris" onclick="document.getElementById('p5').style.display='none'; document.getElementById('p1').style.display='block';">🔄 Volver a leer</button>
-  </div>
+    <p>
+        No es un regalo cualquiera. Es un pequeño espacio
+        donde quiero guardar nuestra historia, nuestros recuerdos
+        y todo lo que todavía nos falta vivir.
+    </p>
+    <button onclick="ir(2)">Tengo una sorpresa para ti 💗</button>
+    <footer>Hecho con mucho amor ❤️</footer>
+</section>
+
+<!-- PÁGINA 2 -->
+<section class="page" id="p2">
+    <h2>¿Recuerdas nuestra historia?</h2>
+    <img src="fotos/foto1.jpg" class="photo" alt="Nuestro recuerdo">
+    <p>
+        A veces me pongo a pensar en cómo comenzó todo.
+        Quién diría que aquella persona terminaría convirtiéndose
+        en alguien tan importante en mi vida.
+    </p>
+    <p>
+        Si pudiera volver al principio, volvería a elegir conocerte.
+    </p>
+    <button onclick="ir(1)">Anterior</button>
+    <button onclick="ir(3)">Continuar ❤️</button>
+</section>
+
+<!-- PÁGINA 3 -->
+<section class="page" id="p3">
+    <h2>Nuestros momentos 📸</h2>
+    <p>Pequeños instantes que para mí significan muchísimo.</p>
+
+    <div class="gallery">
+        <img src="fotos/foto1.jpg" alt="Recuerdo 1">
+        <img src="fotos/foto2.jpg" alt="Recuerdo 2">
+        <img src="fotos/foto3.jpg" alt="Recuerdo 3">
+        <img src="fotos/foto4.jpg" alt="Recuerdo 4">
+        <img src="fotos/foto5.jpg" alt="Recuerdo 5">
+    </div>
+
+    <p>Cada fotografía tiene una historia y cada historia tiene algo de nosotros.</p>
+    <button onclick="ir(2)">Anterior</button>
+    <button onclick="ir(4)">Seguir 💕</button>
+</section>
+
+<!-- PÁGINA 4 -->
+<section class="page" id="p4">
+    <h2>Una fecha especial 📅</h2>
+    <div class="card">
+        <div class="heart">💞</div>
+        <h2 id="contador">Nuestra fecha</h2>
+        <p id="tiempo"></p>
+        <p>
+            Desde aquel día comenzó una historia que quiero
+            seguir construyendo contigo.
+        </p>
+    </div>
+    <button onclick="ir(3)">Anterior</button>
+    <button onclick="ir(5)">Continuar ❤️</button>
+</section>
+
+<!-- PÁGINA 5 -->
+<section class="page" id="p5">
+    <h2>Algunas cosas que amo de ti</h2>
+
+    <div class="card">
+        <p>🌷 Tu sonrisa, porque ilumina mis días.</p>
+        <p>💗 Tu forma de ser, porque eres única.</p>
+        <p>✨ La manera en que haces especiales los momentos simples.</p>
+        <p>🥰 Tus abrazos, porque ahí todo se siente bien.</p>
+        <p>❤️ Y sobre todo, amo poder compartir mi vida contigo.</p>
+    </div>
+
+    <button onclick="ir(4)">Anterior</button>
+    <button onclick="ir(6)">Hay algo más... 💌</button>
+</section>
+
+<!-- PÁGINA 6 -->
+<section class="page" id="p6">
+    <h2>Todo lo que nos falta vivir ✈️</h2>
+
+    <div class="gallery">
+        <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=600" alt="Paisaje de viaje">
+        <img src="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=600" alt="Lago">
+    </div>
+
+    <div class="card">
+        <p>Quiero conocer lugares contigo.</p>
+        <p>Quiero nuevos viajes, fotografías y aventuras.</p>
+        <p>Quiero domingos tranquilos, risas inesperadas y abrazos largos.</p>
+        <p>Quiero que sigamos cumpliendo sueños, uno por uno.</p>
+    </div>
+
+    <button onclick="ir(5)">Anterior</button>
+    <button onclick="ir(7)">Una última cosa 💗</button>
+</section>
+
+<!-- PÁGINA 7 -->
+<section class="page" id="p7">
+    <div class="heart">❤️</div>
+    <h1>Y si seguimos juntos...</h1>
+
+    <p class="final-message">
+        No te prometo una historia perfecta,
+        pero sí quiero seguir escribiéndola contigo.
+    </p>
+
+    <p>
+        Que nunca nos falten las ganas de elegirnos,
+        de apoyarnos, de viajar, de reír y de crecer juntos.
+    </p>
+
+    <div class="card">
+        <h2>¿Seguimos creando recuerdos?</h2>
+        <button onclick="respuesta()">¡Sí, sigamos juntos! ❤️</button>
+        <p id="respuesta"></p>
+    </div>
+
+    <button onclick="ir(1)">Volver a comenzar ↺</button>
+    <footer>Con todo mi amor, para ti. ❤️</footer>
+</section>
+
+<script>
+
+// CAMBIA ESTA FECHA POR LA FECHA EN QUE COMENZARON
+const fechaInicio = new Date("2025-01-01T00:00:00");
+
+function ir(numero) {
+    document.querySelectorAll(".page").forEach(p => {
+        p.classList.remove("active");
+    });
+
+    document.getElementById("p" + numero).classList.add("active");
+    window.scrollTo({top: 0, behavior: "smooth"});
+}
+
+function actualizarTiempo() {
+    const ahora = new Date();
+    let diferencia = ahora - fechaInicio;
+
+    if (diferencia < 0) {
+        document.getElementById("tiempo").textContent =
+            "Nuestra fecha especial está por llegar ❤️";
+        return;
+    }
+
+    const dias = Math.floor(diferencia / (1000 * 60 * 60 * 24));
+    const años = Math.floor(dias / 365);
+    const meses = Math.floor((dias % 365) / 30);
+    const diasRestantes = dias % 30;
+
+    document.getElementById("tiempo").textContent =
+        `Llevamos ${años} años, ${meses} meses y ${diasRestantes} días compartiendo esta historia. ❤️`;
+}
+
+actualizarTiempo();
+setInterval(actualizarTiempo, 60000);
+
+function respuesta() {
+    document.getElementById("respuesta").textContent =
+        "¡Entonces que nuestra historia tenga muchísimos capítulos más! Te amo. ❤️";
+}
+
+// Corazones flotantes
+function crearCorazon() {
+    const corazon = document.createElement("div");
+    corazon.className = "floating";
+    corazon.textContent = "❤️";
+    corazon.style.left = Math.random() * 100 + "vw";
+    corazon.style.fontSize = (15 + Math.random() * 20) + "px";
+    document.body.appendChild(corazon);
+
+    setTimeout(() => corazon.remove(), 7000);
+}
+
+setInterval(crearCorazon, 900);
+
+</script>
 
 </body>
 </html>
-
