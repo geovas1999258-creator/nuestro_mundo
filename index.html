@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Nuestra Historia por Capítulos 💍🌎</title>
+  <title>Nuestra Historia 💍🌎</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -16,7 +16,7 @@
       align-items: center;
       justify-content: center;
       padding: 20px 15px;
-      overflow: hidden;
+      overflow-x: hidden;
     }
 
     .progress-container {
@@ -46,67 +46,75 @@
       padding: 28px 22px;
       box-shadow: 0 18px 45px rgba(0,0,0,0.18);
       text-align: center;
-      max-height: 84vh;
+      max-height: 85vh;
       overflow-y: auto;
     }
     .page.active {
       display: block;
-      animation: slideIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation: slideIn 0.5s ease forwards;
     }
     @keyframes slideIn {
-      from { opacity: 0; transform: translateX(45px) scale(0.97); }
-      to { opacity: 1; transform: translateX(0) scale(1); }
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
     #page-0 {
       background: transparent;
       box-shadow: none;
       overflow: visible;
-      cursor: pointer;
     }
     .hint {
       color: #fff;
-      font-size: 1.25rem;
+      font-size: 1.3rem;
       font-weight: bold;
-      margin-bottom: 25px;
+      margin-bottom: 22px;
       text-shadow: 0 2px 10px rgba(0,0,0,0.2);
-      animation: pulse 1.6s infinite;
     }
-    @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.07); } }
-
     .envelope {
       position: relative;
-      width: 300px;
-      height: 200px;
+      width: 280px;
+      height: 185px;
       background: #d62828;
       border-radius: 0 0 14px 14px;
       box-shadow: 0 18px 40px rgba(0,0,0,0.25);
       cursor: pointer;
-      margin: 0 auto;
+      margin: 0 auto 24px;
     }
     .flap {
       position: absolute;
       top: 0; left: 0;
-      border-left: 150px solid transparent;
-      border-right: 150px solid transparent;
-      border-top: 115px solid #ff4d6d;
+      border-left: 140px solid transparent;
+      border-right: 140px solid transparent;
+      border-top: 105px solid #ff4d6d;
       transform-origin: top;
       transition: transform 0.6s ease;
       z-index: 3;
-      pointer-events: none;
     }
     .pocket {
       position: absolute;
       bottom: 0; left: 0;
-      border-left: 150px solid #e63946;
-      border-right: 150px solid #e63946;
-      border-bottom: 105px solid #d62828;
-      border-top: 95px solid transparent;
+      border-left: 140px solid #e63946;
+      border-right: 140px solid #e63946;
+      border-bottom: 95px solid #d62828;
+      border-top: 90px solid transparent;
       border-radius: 0 0 14px 14px;
       z-index: 2;
-      pointer-events: none;
     }
     .envelope.open .flap { transform: rotateX(180deg); z-index: 1; }
+
+    .btn-open {
+      background: #fff;
+      color: #d62828;
+      border: none;
+      padding: 14px 32px;
+      font-size: 1.1rem;
+      font-weight: bold;
+      border-radius: 30px;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+      transition: transform 0.2s;
+    }
+    .btn-open:hover { transform: scale(1.05); }
 
     .chapter-tag {
       display: inline-block;
@@ -118,9 +126,8 @@
       border-radius: 20px;
       margin-bottom: 10px;
       text-transform: uppercase;
-      letter-spacing: 1px;
     }
-    h1 { color: #d62828; font-size: 1.6rem; margin-bottom: 12px; }
+    h1 { color: #d62828; font-size: 1.55rem; margin-bottom: 12px; }
     p { line-height: 1.6; font-size: 1rem; margin-bottom: 14px; color: #444; }
     .highlight { color: #d62828; font-weight: bold; }
 
@@ -149,7 +156,7 @@
     }
     .photo-card img {
       width: 100%;
-      height: 145px;
+      height: 140px;
       object-fit: cover;
       border-radius: 8px;
       display: block;
@@ -163,7 +170,7 @@
     }
     .single-photo img {
       width: 100%;
-      height: 220px;
+      height: 210px;
       object-fit: cover;
       border-radius: 14px;
       box-shadow: 0 6px 18px rgba(0,0,0,0.15);
@@ -200,7 +207,6 @@
       font-size: 0.95rem;
       font-weight: bold;
       cursor: pointer;
-      transition: transform 0.2s;
     }
     .btn-prev { background: #f1f1f1; color: #555; }
     .btn-next { background: #d62828; color: #fff; box-shadow: 0 4px 12px rgba(214,40,40,0.3); }
@@ -241,12 +247,13 @@
   </div>
 
   <!-- PÁGINA 0 -->
-  <div class="page active" id="page-0" onclick="abrirLibro()">
-    <div class="hint">Para mi futura esposa... Toca el sobre 💌💍</div>
-    <div class="envelope" id="envelope">
+  <div class="page active" id="page-0">
+    <div class="hint">Para mi futura esposa 💌💍</div>
+    <div class="envelope" id="envelope" onclick="abrirLibro()">
       <div class="flap"></div>
       <div class="pocket"></div>
     </div>
+    <button class="btn-open" onclick="abrirLibro()">Abrir sorpresa ✨</button>
   </div>
 
   <!-- PÁGINA 1 -->
@@ -320,5 +327,3 @@
   </div>
 
   <!-- PÁGINA 4 -->
-  <div class="page" id="page-4">
-    <span class="chapter-tag">Capítulo 4 • Nuestro Futuro</span>
