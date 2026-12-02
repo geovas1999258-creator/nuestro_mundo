@@ -9,7 +9,7 @@
     body {
       min-height: 100vh;
       background: linear-gradient(135deg, #ff758c 0%, #ff7eb3 50%, #fad0c4 100%);
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      font-family: Arial, sans-serif;
       color: #333;
       display: flex;
       flex-direction: column;
@@ -33,35 +33,26 @@
       height: 5px;
       background: rgba(255, 255, 255, 0.4);
       border-radius: 10px;
-      transition: background 0.4s;
     }
-    .progress-bar.active { background: #fff; box-shadow: 0 0 8px rgba(255,255,255,0.8); }
+    .progress-bar.active { background: #fff; }
 
     .page {
       display: none;
       width: 100%;
       max-width: 480px;
-      background: rgba(255, 255, 255, 0.96);
+      background: #fff;
       border-radius: 24px;
-      padding: 28px 22px;
+      padding: 26px 20px;
       box-shadow: 0 18px 45px rgba(0,0,0,0.18);
       text-align: center;
       max-height: 85vh;
       overflow-y: auto;
     }
-    .page.active {
-      display: block;
-      animation: slideIn 0.5s ease forwards;
-    }
-    @keyframes slideIn {
-      from { opacity: 0; transform: translateY(20px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
+    .page.active { display: block; }
 
     #page-0 {
       background: transparent;
       box-shadow: none;
-      overflow: visible;
     }
     .hint {
       color: #fff;
@@ -86,8 +77,6 @@
       border-left: 140px solid transparent;
       border-right: 140px solid transparent;
       border-top: 105px solid #ff4d6d;
-      transform-origin: top;
-      transition: transform 0.6s ease;
       z-index: 3;
     }
     .pocket {
@@ -100,21 +89,18 @@
       border-radius: 0 0 14px 14px;
       z-index: 2;
     }
-    .envelope.open .flap { transform: rotateX(180deg); z-index: 1; }
 
     .btn-open {
       background: #fff;
       color: #d62828;
       border: none;
-      padding: 14px 32px;
-      font-size: 1.1rem;
+      padding: 15px 34px;
+      font-size: 1.15rem;
       font-weight: bold;
       border-radius: 30px;
       cursor: pointer;
       box-shadow: 0 8px 20px rgba(0,0,0,0.2);
-      transition: transform 0.2s;
     }
-    .btn-open:hover { transform: scale(1.05); }
 
     .chapter-tag {
       display: inline-block;
@@ -125,9 +111,8 @@
       padding: 4px 12px;
       border-radius: 20px;
       margin-bottom: 10px;
-      text-transform: uppercase;
     }
-    h1 { color: #d62828; font-size: 1.55rem; margin-bottom: 12px; }
+    h1 { color: #d62828; font-size: 1.5rem; margin-bottom: 12px; }
     p { line-height: 1.6; font-size: 1rem; margin-bottom: 14px; color: #444; }
     .highlight { color: #d62828; font-weight: bold; }
 
@@ -139,59 +124,51 @@
       border-radius: 14px;
       margin: 14px 0;
     }
-    .timer-item span { display: block; font-size: 1.45rem; font-weight: bold; color: #d62828; }
+    .timer-item span { display: block; font-size: 1.4rem; font-weight: bold; color: #d62828; }
     .timer-item small { font-size: 0.75rem; color: #666; }
 
     .gallery {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 12px;
+      gap: 10px;
       margin: 12px 0;
     }
     .photo-card {
       background: #fff;
-      padding: 6px 6px 10px;
+      padding: 6px;
       border-radius: 12px;
       box-shadow: 0 4px 12px rgba(0,0,0,0.12);
     }
     .photo-card img {
       width: 100%;
-      height: 140px;
+      height: 135px;
       object-fit: cover;
       border-radius: 8px;
-      display: block;
     }
     .photo-card span {
       display: block;
-      margin-top: 6px;
+      margin-top: 5px;
       font-size: 0.8rem;
       color: #555;
-      font-style: italic;
     }
     .single-photo img {
       width: 100%;
-      height: 210px;
+      height: 200px;
       object-fit: cover;
       border-radius: 14px;
-      box-shadow: 0 6px 18px rgba(0,0,0,0.15);
       margin-bottom: 12px;
     }
 
-    .bucket-list { text-align: left; margin: 12px 0; }
-    .bucket-item {
-      display: flex;
-      align-items: center;
-      gap: 10px;
+    .dream-item {
       background: #fff8f9;
-      padding: 10px 12px;
+      padding: 10px 14px;
       border-radius: 12px;
       margin-bottom: 8px;
-      cursor: pointer;
       border: 1px solid #ffd6de;
-      font-size: 0.92rem;
+      text-align: left;
+      font-size: 0.95rem;
+      cursor: pointer;
     }
-    .bucket-item.checked { background: #ffe5ec; text-decoration: line-through; color: #888; }
-    .bucket-item input { transform: scale(1.2); accent-color: #d62828; }
 
     .nav-buttons {
       display: flex;
@@ -208,8 +185,8 @@
       font-weight: bold;
       cursor: pointer;
     }
-    .btn-prev { background: #f1f1f1; color: #555; }
-    .btn-next { background: #d62828; color: #fff; box-shadow: 0 4px 12px rgba(214,40,40,0.3); }
+    .btn-prev { background: #eee; color: #555; }
+    .btn-next { background: #d62828; color: #fff; }
 
     .btn-group {
       position: relative;
@@ -249,7 +226,7 @@
   <!-- PÁGINA 0 -->
   <div class="page active" id="page-0">
     <div class="hint">Para mi futura esposa 💌💍</div>
-    <div class="envelope" id="envelope" onclick="abrirLibro()">
+    <div class="envelope" onclick="abrirLibro()">
       <div class="flap"></div>
       <div class="pocket"></div>
     </div>
@@ -258,15 +235,13 @@
 
   <!-- PÁGINA 1 -->
   <div class="page" id="page-1">
-    <span class="chapter-tag">Capítulo 1 • El Inicio</span>
+    <span class="chapter-tag">CAPÍTULO 1 • EL INICIO</span>
     <h1>Donde todo comenzó ❤️</h1>
     <div class="single-photo">
       <img src="foto1.jpg" alt="Nuestro inicio" />
     </div>
-    <p>
-      Desde el día en que nuestros caminos se cruzaron, mi vida cambió por completo. Cada segundo a tu lado ha valido oro.
-    </p>
-    <p style="font-size:0.9rem; color:#666;">Llevamos sumando momentos desde el <strong>14 de Febrero de 2024</strong>:</p>
+    <p>Desde el día en que nuestros caminos se cruzaron, mi vida cambió por completo. Cada segundo a tu lado vale oro.</p>
+    <p style="font-size:0.9rem; color:#666;">Sumando momentos desde el <strong>14 de Febrero de 2024</strong>:</p>
     <div class="timer-box">
       <div class="timer-item"><span id="dias">0</span><small>Días</small></div>
       <div class="timer-item"><span id="horas">0</span><small>Horas</small></div>
@@ -280,26 +255,14 @@
 
   <!-- PÁGINA 2 -->
   <div class="page" id="page-2">
-    <span class="chapter-tag">Capítulo 2 • Recuerdos</span>
+    <span class="chapter-tag">CAPÍTULO 2 • RECUERDOS</span>
     <h1>Nuestros mejores momentos 📸</h1>
     <p>Cada foto guarda una risa, un abrazo y la certeza de que contigo soy feliz.</p>
     <div class="gallery">
-      <div class="photo-card">
-        <img src="foto2.jpg" alt="Momento 1" />
-        <span>Tu sonrisa hermosa 😍</span>
-      </div>
-      <div class="photo-card">
-        <img src="foto3.jpg" alt="Momento 2" />
-        <span>Nuestras salidas 🚗✨</span>
-      </div>
-      <div class="photo-card">
-        <img src="foto4.jpg" alt="Momento 3" />
-        <span>Siempre juntos 🤝❤️</span>
-      </div>
-      <div class="photo-card">
-        <img src="foto5.jpg" alt="Momento 4" />
-        <span>Mi lugar favorito 🥰</span>
-      </div>
+      <div class="photo-card"><img src="foto2.jpg" alt="1" /><span>Tu sonrisa hermosa 😍</span></div>
+      <div class="photo-card"><img src="foto3.jpg" alt="2" /><span>Nuestras salidas 🚗✨</span></div>
+      <div class="photo-card"><img src="foto4.jpg" alt="3" /><span>Siempre juntos 🤝❤️</span></div>
+      <div class="photo-card"><img src="foto5.jpg" alt="4" /><span>Mi lugar favorito 🥰</span></div>
     </div>
     <div class="nav-buttons">
       <button class="btn-nav btn-prev" onclick="irAPagina(1)">⬅️ Atrás</button>
@@ -309,17 +272,13 @@
 
   <!-- PÁGINA 3 -->
   <div class="page" id="page-3">
-    <span class="chapter-tag">Capítulo 3 • El Gran Paso</span>
+    <span class="chapter-tag">CAPÍTULO 3 • EL GRAN PASO</span>
     <h1>¡Ya mismo nos casamos! 💍🥂</h1>
     <div class="single-photo">
       <img src="foto6.jpg" alt="Rumbo al altar" />
     </div>
-    <p>
-      Mirar hacia atrás me emociona, pero mirar hacia adelante contigo me llena el alma. <span class="highlight">Ya mismo nos vamos a casar</span> y no puedo esperar para verte caminar hacia mí y decir <em>"Sí, acepto"</em>.
-    </p>
-    <p>
-      Prometo amarte, cuidarte y hacerte reír todos los días de nuestra vida.
-    </p>
+    <p>Mirar hacia atrás me emociona, pero mirar hacia adelante contigo me llena el alma. <span class="highlight">Ya mismo nos vamos a casar</span> y no puedo esperar para decir <em>"Sí, acepto"</em>.</p>
+    <p>Prometo amarte, cuidarte y hacerte reír todos los días de nuestra vida.</p>
     <div class="nav-buttons">
       <button class="btn-nav btn-prev" onclick="irAPagina(2)">⬅️ Atrás</button>
       <button class="btn-nav btn-next" onclick="irAPagina(4)">Lo que nos espera ➡️</button>
@@ -327,3 +286,21 @@
   </div>
 
   <!-- PÁGINA 4 -->
+  <div class="page" id="page-4">
+    <span class="chapter-tag">CAPÍTULO 4 • NUESTRO FUTURO</span>
+    <h1>Perdernos por el mundo de tu mano 🌎✈️</h1>
+    <p>Nuestra historia apenas empieza. Quiero que <span class="highlight">viajemos, nos perdamos por el mundo de la mano</span> y cumplamos cada sueño:</p>
+    <div class="dream-item" onclick="this.style.background='#ffe5ec'">✅ Enamorarnos cada día más ❤️</div>
+    <div class="dream-item" onclick="this.style.background='#ffe5ec'">💍 Casarnos y celebrar nuestro amor</div>
+    <div class="dream-item" onclick="this.style.background='#ffe5ec'">✈️ Viajar juntos y conocer nuevos países</div>
+    <div class="dream-item" onclick="this.style.background='#ffe5ec'">🏡 Construir nuestro propio hogar</div>
+    <div class="dream-item" onclick="this.style.background='#ffe5ec'">👵👴 Llegar a viejitos tomados de la mano</div>
+    <div class="nav-buttons">
+      <button class="btn-nav btn-prev" onclick="irAPagina(3)">⬅️ Atrás</button>
+      <button class="btn-nav btn-next" onclick="irAPagina(5)">Última página ➡️</button>
+    </div>
+  </div>
+
+  <!-- PÁGINA 5 -->
+  <div class="page" id="page-5">
+    <span class="chapter-tag">CAPÍTULO 5 • POR SIEMPRE</span>
