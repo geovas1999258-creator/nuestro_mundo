@@ -3,343 +3,232 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Nuestra Historia y Nuestro Mundo 💍🌎</title>
-
+<meta name="theme-color" content="#fff0f5">
+<title>Nuestra historia ❤️</title>
 <style>
-@import url('https://googleapis.com');
-
-* { margin: 0; padding: 0; box-sizing: border-box; }
-
-body {
-    font-family: 'Poppins', sans-serif;
-    background: linear-gradient(135deg, #fff5f7 0%, #ffe4ec 100%);
-    color: #583b49;
-    overflow-x: hidden;
-    min-height: 100vh;
-}
-
-.progress-wrap {
-    position: fixed;
-    top: 12px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 90%;
-    max-width: 550px;
-    display: flex;
-    gap: 6px;
-    z-index: 20;
-}
-.p-dot {
-    flex: 1;
-    height: 5px;
-    background: #d85f8833;
-    border-radius: 10px;
-    transition: 0.4s;
-}
-.p-dot.active { background: #d85f88; }
-
-.page {
-    display: none;
-    min-height: 100vh;
-    padding: 55px 20px 40px;
-    text-align: center;
-    animation: aparecer 0.75s ease;
-}
-
-.page.active {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-}
-
-@keyframes aparecer {
-    from { opacity: 0; transform: translateY(18px); }
-    to { opacity: 1; transform: translateY(0); }
-}
-
-.tag {
-    font-size: 0.78rem;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-    color: #d85f88;
-    font-weight: 600;
-    margin-bottom: 8px;
-}
-
-h1, h2 {
-    font-family: 'Playfair Display', serif;
-    color: #c04f78;
-    margin-bottom: 16px;
-}
-h1 { font-size: clamp(2.1rem, 6.5vw, 3.4rem); line-height: 1.2; }
-h2 { font-size: clamp(1.8rem, 5vw, 2.5rem); }
-
-p {
-    line-height: 1.85;
-    max-width: 620px;
-    margin: 10px auto;
-    font-size: 1.02rem;
-}
-
-.highlight { color: #c04f78; font-weight: 600; }
-
-.btn-group {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 10px;
-    margin-top: 18px;
-}
-
-button {
-    border: none;
-    background: #d85f88;
-    color: white;
-    padding: 13px 28px;
-    border-radius: 30px;
-    font-size: 15px;
-    font-family: 'Poppins', sans-serif;
-    font-weight: 500;
-    cursor: pointer;
-    transition: 0.3s;
-    box-shadow: 0 6px 18px #d85f8845;
-}
-button:hover { background: #ae416b; transform: translateY(-2px); }
-button.sec { background: #fff; color: #c04f78; border: 1px solid #f3c1d1; box-shadow: none; }
-
-.photo {
-    width: min(290px, 85vw);
-    height: 320px;
-    object-fit: cover;
-    border-radius: 18px;
-    border: 8px solid #fff;
-    box-shadow: 0 10px 28px #9e526033;
-    margin: 16px auto;
-}
-
-.gallery {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 18px;
-    margin: 20px auto;
-    max-width: 850px;
-}
-.polaroid {
-    background: #fff;
-    padding: 10px 10px 16px;
-    border-radius: 8px;
-    box-shadow: 0 8px 22px #00000018;
-    transform: rotate(-2deg);
-    transition: 0.3s;
-    width: min(210px, 44vw);
-}
-.polaroid:nth-child(even) { transform: rotate(2deg); }
-.polaroid:hover { transform: rotate(0) scale(1.05); z-index: 5; }
-.polaroid img {
-    width: 100%;
-    height: 200px;
-    object-fit: cover;
-    border-radius: 4px;
-    display: block;
-}
-.polaroid span {
-    display: block;
-    margin-top: 10px;
-    font-size: 0.85rem;
-    color: #8a566b;
-    font-style: italic;
-}
-
-.card {
-    background: rgba(255, 255, 255, 0.95);
-    padding: 26px 22px;
-    border-radius: 20px;
-    max-width: 580px;
-    width: 100%;
-    margin: 14px auto;
-    box-shadow: 0 8px 28px #d85f881a;
-}
-
-.heart {
-    font-size: 58px;
-    animation: latido 1.4s infinite;
-    display: inline-block;
-    margin-bottom: 10px;
-}
-@keyframes latido { 50% { transform: scale(1.18); } }
-
-.dream {
-    background: #fff8fa;
-    border: 1px solid #f7d1de;
-    padding: 12px 16px;
-    border-radius: 14px;
-    margin: 9px 0;
-    text-align: left;
-    cursor: pointer;
-    transition: 0.25s;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-}
-.dream.done {
-    background: #ffe3ec;
-    border-color: #d85f88;
-    color: #9e3d62;
-    font-weight: 500;
-}
-
-footer { color: #b17a8e; margin-top: 28px; font-size: 13px; }
-
-.floating {
-    position: fixed;
-    bottom: -30px;
-    animation: flotar 6s linear forwards;
-    pointer-events: none;
-    z-index: 30;
-}
-@keyframes flotar {
-    to { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
-}
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap');
+:root{--pink:#e8799b;--deep:#a83d68;--ink:#573b49;--cream:#fff8f8;--muted:#9b7887}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:'DM Sans',sans-serif;overflow-x:hidden}
+button{font:inherit;cursor:pointer}
+.page{min-height:100vh;padding:90px 20px 65px;display:none;align-items:center;justify-content:center;text-align:center;position:relative}
+.page.active{display:flex;animation:fade .65s ease}
+@keyframes fade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.inner{width:min(900px,100%);margin:auto}
+h1,h2,h3{font-family:'Playfair Display',serif;font-weight:500}
+h1{font-size:clamp(2.7rem,8vw,5.5rem);line-height:1.08;margin:15px 0;color:var(--deep)}
+h2{font-size:clamp(2.1rem,6vw,3.5rem);color:var(--deep);margin:0 0 15px}
+h3{color:var(--deep);font-size:1.5rem}
+p{line-height:1.85;color:#795d6a}
+.eyebrow{letter-spacing:3px;text-transform:uppercase;color:var(--pink);font-size:.75rem;font-weight:700}
+.lead{font-size:1.08rem;max-width:650px;margin:15px auto 28px}
+.btn{border:0;border-radius:50px;padding:14px 25px;background:var(--pink);color:white;font-weight:700;box-shadow:0 8px 22px #e8799b40;transition:.2s}
+.btn:hover{transform:translateY(-3px);background:var(--deep)}
+.btn.secondary{background:white;color:var(--deep);border:1px solid #f1c8d5;box-shadow:none}
+.actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:25px}
+.topbar{position:fixed;z-index:10;top:0;left:0;right:0;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;background:#fff8f8e8;backdrop-filter:blur(12px);border-bottom:1px solid #f4dce4}
+.brand{font-family:'Playfair Display',serif;color:var(--deep);font-size:1.15rem}
+.progress{height:4px;background:#f4dce4;position:fixed;top:55px;left:0;right:0;z-index:11}
+.progress span{display:block;height:100%;width:14.28%;background:var(--pink);transition:width .4s}
+.heart-big{font-size:4rem;display:inline-block;animation:pulse 1.5s infinite}
+@keyframes pulse{50%{transform:scale(1.16)}}
+.card{background:#fff;border:1px solid #f7e1e8;border-radius:24px;padding:26px;box-shadow:0 14px 40px #9d587013}
+.photo{width:min(330px,85vw);height:360px;object-fit:cover;border-radius:20px;box-shadow:0 15px 35px #63364b25}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin:25px auto;max-width:760px}
+.gallery img{width:100%;height:220px;object-fit:cover;border-radius:15px;cursor:pointer;transition:.25s;box-shadow:0 8px 22px #63364b15}
+.gallery img:hover{transform:translateY(-5px) rotate(-1deg)}
+.timeline{max-width:620px;margin:25px auto;text-align:left;border-left:2px solid #f1bfd0;padding-left:25px}
+.event{position:relative;margin:0 0 25px}
+.event:before{content:'❤';position:absolute;left:-35px;top:0;color:var(--pink);background:var(--cream);padding:3px}
+.event small{color:var(--pink);font-weight:700;letter-spacing:1px}
+.reason{margin:12px auto;max-width:600px;padding:16px;border-radius:16px;background:#fff;border:1px solid #f7e1e8}
+.trip{display:inline-block;background:#fff;border:1px solid #f3d5df;border-radius:30px;padding:10px 16px;margin:6px;color:#87566b}
+.letter{max-width:650px;margin:20px auto;perspective:1000px}
+.letter-paper{background:#fff;padding:30px;border-radius:5px 20px 20px 20px;box-shadow:0 12px 35px #63364b16;text-align:left;line-height:1.9;transform-origin:top;transition:.8s}
+.letter.closed .letter-paper{transform:rotateX(-75deg);opacity:.15;max-height:0;padding-top:0;padding-bottom:0;overflow:hidden}
+#noBtn{position:relative;transition:left .2s,top .2s}
+.final-heart{font-size:5rem;animation:pulse 1.3s infinite}
+footer{margin-top:35px;color:#b18a9a;font-size:.8rem}
+.float-heart{position:fixed;bottom:-35px;pointer-events:none;z-index:0;animation:rise linear forwards;opacity:.65}
+@keyframes rise{to{transform:translateY(-110vh) rotate(35deg);opacity:0}}
+.lightbox{position:fixed;inset:0;background:#24141eea;display:none;align-items:center;justify-content:center;z-index:30;padding:20px}
+.lightbox img{max-width:95vw;max-height:85vh;border-radius:12px}
+.lightbox button{position:absolute;top:20px;right:20px;background:white;color:var(--deep);border:0;border-radius:50%;width:42px;height:42px;font-size:1.4rem}
+@media(max-width:600px){.page{padding-top:100px}.photo{height:300px}.gallery{grid-template-columns:repeat(2,1fr)}.gallery img{height:175px}.card{padding:21px}}
 </style>
 </head>
-
 <body>
+<header class="topbar"><div class="brand">♡ Nuestra historia</div><div id="pageCount">01 / 07</div></header>
+<div class="progress"><span id="progressBar"></span></div>
 
-<div class="progress-wrap">
-    <div class="p-dot active" id="d1"></div>
-    <div class="p-dot" id="d2"></div>
-    <div class="p-dot" id="d3"></div>
-    <div class="p-dot" id="d4"></div>
-    <div class="p-dot" id="d5"></div>
-    <div class="p-dot" id="d6"></div>
-    <div class="p-dot" id="d7"></div>
-</div>
-
-<!-- PÁGINA 1 -->
-<section class="page active" id="p1">
-    <div class="heart">💌</div>
-    <span class="tag">Para mi futura esposa</span>
-    <h1>Hola, el amor de mi vida</h1>
-    <p>
-        He preparado este pequeño rincón para guardar nuestra historia, los recuerdos que ya construimos y <span class="highlight">toda la vida que nos espera juntos</span>.
-    </p>
-    <div class="btn-group">
-        <button data-go="2">Abrir nuestra historia ✨</button>
-    </div>
-    <footer>Hecho con todo mi corazón para ti ❤️</footer>
+<section class="page active" id="page1">
+ <div class="inner">
+  <div class="heart-big">💗</div>
+  <div class="eyebrow">Una pequeña sorpresa para ti</div>
+  <h1>Hola, <span data-her-name>[Su nombre]</span></h1>
+  <p class="lead">Preparé este rinconcito para guardar un poquito de lo mucho que significas para mí. No es una página cualquiera… es nuestra historia.</p>
+  <button class="btn" onclick="go(2)">Abrir nuestra historia ✨</button>
+  <footer>Hecho con amor, solo para ti.</footer>
+ </div>
 </section>
 
-<!-- PÁGINA 2 -->
-<section class="page" id="p2">
-    <span class="tag">Capítulo 1 • El Inicio</span>
-    <h2>Donde todo comenzó</h2>
-    <img src="foto1.jpg" class="photo" alt="Nuestro comienzo">
-    <p>
-        Quién diría que desde el primer momento te convertirías en mi persona favorita, mi paz y mi compañera de vida. Si volviera a empezar, <span class="highlight">te elegiría mil veces más</span>.
-    </p>
-    <div class="btn-group">
-        <button class="sec" data-go="1">⬅️ Atrás</button>
-        <button data-go="3">Continuar ❤️ ➡️</button>
-    </div>
+<section class="page" id="page2">
+ <div class="inner">
+  <div class="eyebrow">Capítulo uno</div><h2>¿Te acuerdas de nosotros?</h2>
+  <img class="photo" src="fotos/foto1.jpg" alt="Un recuerdo nuestro" onerror="this.src='https://placehold.co/600x700/ffe3ec/a83d68?text=Nuestra+primera+foto'">
+  <p class="lead">A veces pienso en cómo empezó todo y sonrío. Entre tantas personas y tantos caminos, qué bonito que la vida nos haya cruzado.</p>
+  <p>Si pudiera volver a ese primer momento, volvería a elegir conocerte. ❤️</p>
+  <div class="actions"><button class="btn secondary" onclick="go(1)">Volver</button><button class="btn" onclick="go(3)">Siguiente 💕</button></div>
+ </div>
 </section>
 
-<!-- PÁGINA 3 -->
-<section class="page" id="p3">
-    <span class="tag">Capítulo 2 • Recuerdos</span>
-    <h2>Nuestros momentos 📸</h2>
-    <p>Cada fotografía guarda una risa, un abrazo y la certeza de que contigo soy completamente feliz.</p>
-
-    <div class="gallery">
-        <div class="polaroid"><img src="foto2.jpg" alt="1"><span>Tu sonrisa que ilumina todo 😍</span></div>
-        <div class="polaroid"><img src="foto3.jpg" alt="2"><span>Nuestras aventuras 🚗✨</span></div>
-        <div class="polaroid"><img src="foto4.jpg" alt="3"><span>Siempre de tu mano 🤝❤️</span></div>
-        <div class="polaroid"><img src="foto5.jpg" alt="4"><span>Mi lugar favorito eres tú 🥰</span></div>
-    </div>
-
-    <div class="btn-group">
-        <button class="sec" data-go="2">⬅️ Atrás</button>
-        <button data-go="4">Seguir 💕 ➡️</button>
-    </div>
+<section class="page" id="page3">
+ <div class="inner">
+  <div class="eyebrow">Pequeños grandes momentos</div><h2>Nuestros recuerdos 📸</h2>
+  <p>Presiona cualquier fotografía para verla más grande.</p>
+  <div class="gallery">
+   <img src="fotos/foto1.jpg" alt="Recuerdo 1" onclick="openPhoto(this)" onerror="this.src='https://placehold.co/400x500/ffe3ec/a83d68?text=Foto+1'">
+   <img src="fotos/foto2.jpg" alt="Recuerdo 2" onclick="openPhoto(this)" onerror="this.src='https://placehold.co/400x500/ffe3ec/a83d68?text=Foto+2'">
+   <img src="fotos/foto3.jpg" alt="Recuerdo 3" onclick="openPhoto(this)" onerror="this.src='https://placehold.co/400x500/ffe3ec/a83d68?text=Foto+3'">
+   <img src="fotos/foto4.jpg" alt="Recuerdo 4" onclick="openPhoto(this)" onerror="this.src='https://placehold.co/400x500/ffe3ec/a83d68?text=Foto+4'">
+   <img src="fotos/foto5.jpg" alt="Recuerdo 5" onclick="openPhoto(this)" onerror="this.src='https://placehold.co/400x500/ffe3ec/a83d68?text=Foto+5'">
+   <img src="fotos/foto6.jpg" alt="Recuerdo 6" onclick="openPhoto(this)" onerror="this.src='https://placehold.co/400x500/ffe3ec/a83d68?text=Foto+6'">
+  </div>
+  <p>Cada foto guarda un instante. Y mis instantes favoritos son los que comparto contigo.</p>
+  <div class="actions"><button class="btn secondary" onclick="go(2)">Volver</button><button class="btn" onclick="go(4)">Nuestra línea del tiempo →</button></div>
+ </div>
 </section>
 
-<!-- PÁGINA 4 -->
-<section class="page" id="p4">
-    <span class="tag">Capítulo 3 • Nuestro Tiempo</span>
-    <h2>Cada segundo a tu lado ⏳</h2>
-    <div class="card">
-        <div class="heart">💞</div>
-        <h2 id="tiempo" style="font-size: 1.5rem;">Calculando nuestro amor...</h2>
-        <p>
-            Desde aquel día comenzó la mejor historia de mi vida, y cada día que pasa te amo todavía más.
-        </p>
-    </div>
-    <div class="btn-group">
-        <button class="sec" data-go="3">⬅️ Atrás</button>
-        <button data-go="5">Continuar ❤️ ➡️</button>
-    </div>
+<section class="page" id="page4">
+ <div class="inner">
+  <div class="eyebrow">Desde aquel día</div><h2>Un tiempo siendo nosotros ❤️</h2>
+  <div class="card">
+   <div class="heart-big">💞</div>
+   <h2 id="counter">...</h2>
+   <p id="sinceText">Y cada día es una nueva oportunidad para crear un recuerdo.</p>
+   <p><strong>Nuestra fecha:</strong> <span id="dateLabel">[Día / mes / año]</span></p>
+  </div>
+  <div class="timeline">
+   <div class="event"><small>EL COMIENZO</small><h3>Cuando todo empezó</h3><p>Ese día que se convirtió en el inicio de algo muy bonito.</p></div>
+   <div class="event"><small>UN RECUERDO FAVORITO</small><h3>Nuestro momento especial</h3><p>Aquí puedes escribir una anécdota que siempre te haga sonreír.</p></div>
+   <div class="event"><small>LO QUE VIENE</small><h3>Muchos capítulos más</h3><p>Porque todavía nos quedan miles de historias por vivir.</p></div>
+  </div>
+  <div class="actions"><button class="btn secondary" onclick="go(3)">Volver</button><button class="btn" onclick="go(5)">Sigue leyendo 💌</button></div>
+ </div>
 </section>
 
-<!-- PÁGINA 5 -->
-<section class="page" id="p5">
-    <span class="tag">Capítulo 4 • El Gran Paso</span>
-    <h2>¡Ya mismo nos casamos! 💍🥂</h2>
-    <img src="foto6.jpg" class="photo" alt="Rumbo al altar">
-    <div class="card">
-        <p>
-            Mirar todo lo que hemos vivido me emociona, pero saber que <span class="highlight">ya mismo nos vamos a casar</span> y que pronto diremos <em>"Sí, acepto"</em> me llena el alma.
-        </p>
-        <p>
-            Prometo amarte, cuidarte, apoyarte y hacerte sonreír todos los días de nuestra vida.
-        </p>
-    </div>
-    <div class="btn-group">
-        <button class="sec" data-go="4">⬅️ Atrás</button>
-        <button data-go="6">Lo que nos espera ➡️</button>
-    </div>
+<section class="page" id="page5">
+ <div class="inner">
+  <div class="eyebrow">Una lista que podría ser infinita</div><h2>Razones por las que te amo</h2>
+  <div class="reason">🌷 Tu sonrisa, incluso cuando no sabes que te estoy mirando.</div>
+  <div class="reason">🥰 Tu forma de ser y esos detalles que te hacen única.</div>
+  <div class="reason">🤍 La tranquilidad que siento cuando estoy contigo.</div>
+  <div class="reason">😂 Nuestras bromas, ocurrencias y momentos inesperados.</div>
+  <div class="reason">✨ La persona que eres y todo lo que sueñas conseguir.</div>
+  <div class="reason">❤️ Y porque, incluso en los días difíciles, quiero seguir eligiéndote.</div>
+  <div class="actions"><button class="btn secondary" onclick="go(4)">Volver</button><button class="btn" onclick="go(6)">Nuestros próximos planes ✈️</button></div>
+ </div>
 </section>
 
-<!-- PÁGINA 6 -->
-<section class="page" id="p6">
-    <span class="tag">Capítulo 5 • Nuestro Futuro</span>
-    <h2>Perdernos por el mundo de tu mano 🌎✈️</h2>
-
-    <div class="gallery">
-        <div class="polaroid"><img src="https://unsplash.com" alt="Carretera"><span>Nuevos caminos juntos 🛣️</span></div>
-        <div class="polaroid"><img src="https://unsplash.com" alt="Lago"><span>Destinos por descubrir 🏔️</span></div>
-    </div>
-
-    <div class="card">
-        <p>Nuestra historia apenas empieza. Toca cada sueño para marcarlo juntos:</p>
-        <div class="dream done">💍 Casarnos y celebrar nuestro amor</div>
-        <div class="dream">✈️ Viajar y perdernos por el mundo de tu mano</div>
-        <div class="dream">🏡 Construir nuestro propio hogar lleno de paz</div>
-        <div class="dream">📸 Llenar mil álbumes con nuevas aventuras</div>
-        <div class="dream">👵👴 Llegar a viejitos tomados de la mano</div>
-    </div>
-
-    <div class="btn-group">
-        <button class="sec" data-go="5">⬅️ Atrás</button>
-        <button data-go="7">Última página 💗 ➡️</button>
-    </div>
+<section class="page" id="page6">
+ <div class="inner">
+  <div class="eyebrow">La aventura continúa</div><h2>Todo lo que nos falta vivir ✈️</h2>
+  <p class="lead">Todavía hay lugares por conocer, fotos por tomar, comidas por probar y atardeceres que quiero ver a tu lado.</p>
+  <div class="card">
+   <h3>Nuestra lista de aventuras</h3>
+   <span class="trip">🏖️ Una escapada a la playa</span>
+   <span class="trip">⛰️ Un viaje a la montaña</span>
+   <span class="trip">🌃 Una noche descubriendo una ciudad</span>
+   <span class="trip">🚗 Un viaje improvisado</span>
+   <span class="trip">🌅 Ver juntos un amanecer</span>
+   <span class="trip">📷 Llenar otro álbum de recuerdos</span>
+  </div>
+  <p>Y si el plan es contigo, cualquier destino se vuelve especial.</p>
+  <div class="actions"><button class="btn secondary" onclick="go(5)">Volver</button><button class="btn" onclick="go(7)">Tengo una pregunta… 💗</button></div>
+ </div>
 </section>
 
-<!-- PÁGINA 7 -->
-<section class="page" id="p7">
-    <div class="heart">💍</div>
-    <span class="tag">Por Siempre</span>
-    <h1>¿Lista para casarnos y recorrer el mundo juntos?</h1>
+<section class="page" id="page7">
+ <div class="inner">
+  <div class="final-heart">❤️</div>
+  <div class="eyebrow">Una última cosita</div>
+  <h1>¿Seguimos escribiendo nuestra historia?</h1>
+  <p class="lead">No te prometo una historia perfecta. Pero sí quiero seguir construyendo algo bonito contigo: apoyarnos, reír, aprender, viajar y elegirnos cada día.</p>
+  <div class="card">
+   <h2>¿Quieres seguir conmigo?</h2>
+   <div class="actions" style="min-height:65px;align-items:center">
+    <button class="btn" onclick="sayYes()">¡SÍ, OBVIO! ❤️</button>
+    <button class="btn secondary" id="noBtn" onmouseenter="runAway()" onclick="runAway()">No 🙈</button>
+   </div>
+   <p id="answer" aria-live="polite"></p>
+  </div>
+  <p>Con cariño, <span data-my-name>[Tu nombre]</span> ❤️</p>
+  <button class="btn secondary" onclick="go(1)">Volver a vivirlo ↺</button>
+  <footer>Esta historia es nuestra. Y todavía no termina.</footer>
+ </div>
+</section>
 
-    <p style="font-family: 'Playfair Display', serif; font-size: 1.35rem; color: #c04f78;">
-        "Contigo quiero todos los días, todos los viajes y toda la vida."
-    </p>
+<div class="lightbox" id="lightbox" onclick="closePhoto()"><button aria-label="Cerrar">×</button><img id="largePhoto" alt="Fotografía ampliada"></div>
 
-    <div class="card">
-        <div class="btn-group">
-            <button id="btnAceptar">¡Sí, mil veces sí! 💖</button>
-            <button class="sec" id="btnNo">No 😢</button>
-        </div>
-        <p id="respuesta" style="margin-top: 15px; font-weight: 600; color: #c04f78;"></p>
-    </div>
+<script>
+// PERSONALIZA ESTOS DATOS:
+const CONFIG = {
+  tuNombre: "Tu nombre",
+  suNombre: "Su nombre",
+  fechaInicio: "2025-01-01", // Formato: AAAA-MM-DD
+  fechaTexto: "1 de enero de 2025"
+};
 
+document.querySelectorAll('[data-her-name]').forEach(el=>el.textContent=CONFIG.suNombre);
+document.querySelectorAll('[data-my-name]').forEach(el=>el.textContent=CONFIG.tuNombre);
+document.getElementById('dateLabel').textContent=CONFIG.fechaTexto;
+
+function go(n){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page'+n).classList.add('active');
+  document.getElementById('pageCount').textContent=String(n).padStart(2,'0')+' / 07';
+  document.getElementById('progressBar').style.width=(n/7*100)+'%';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function updateCounter(){
+  const start=new Date(CONFIG.fechaInicio+'T00:00:00');
+  const now=new Date();
+  if(Number.isNaN(start.getTime())) return;
+  let days=Math.floor((now-start)/86400000);
+  const counter=document.getElementById('counter');
+  if(days<0){counter.textContent='Nuestra historia está por comenzar';return;}
+  counter.textContent=days+' días juntos';
+  document.getElementById('sinceText').textContent='Y cada uno de ellos es una razón para agradecer que estés en mi vida. ❤️';
+}
+updateCounter();
+function runAway(){
+  const b=document.getElementById('noBtn');
+  const x=(Math.random()*220)-110;
+  const y=(Math.random()*100)-50;
+  b.style.transform=`translate(${x}px,${y}px) rotate(${Math.random()*24-12}deg)`;
+  b.textContent=['¿Segura? 🥺','Piénsalo 🙈','¡No me atrapas! 😂','Intenta otra vez 💗'][Math.floor(Math.random()*4)];
+}
+function sayYes(){
+  document.getElementById('answer').innerHTML='¡Sabía que dirías que sí! 🥹❤️<br>Prometo seguir haciendo espacio para más aventuras, abrazos y recuerdos contigo. ¡Te quiero muchísimo!';
+  document.getElementById('noBtn').style.display='none';
+  for(let i=0;i<24;i++) setTimeout(createHeart,i*90);
+}
+function openPhoto(img){
+  document.getElementById('largePhoto').src=img.src;
+  document.getElementById('lightbox').style.display='flex';
+}
+function closePhoto(){document.getElementById('lightbox').style.display='none'}
+function createHeart(){
+  const h=document.createElement('span');
+  h.className='float-heart';h.textContent=['💗','💕','❤️','✨'][Math.floor(Math.random()*4)];
+  h.style.left=Math.random()*100+'vw';
+  h.style.fontSize=(16+Math.random()*22)+'px';
+  h.style.animationDuration=(5+Math.random()*5)+'s';
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),10000);
+}
+setInterval(createHeart,850);
+</script>
+</body>
+</html>
