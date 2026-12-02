@@ -168,16 +168,39 @@ footer{margin-top:35px;color:#b18a9a;font-size:.8rem}
   <footer>Esta historia es nuestra. Y todavía no termina.</footer>
  </div>
 </section>
+ 
+<section class="page" id="page8">
+ <div class="inner">
+  <div class="final-heart">💍</div>
+  <div class="eyebrow">Una pregunta sobre nuestro futuro</div>
+  <h1>¿Te imaginas una vida conmigo?</h1>
+  <div class="card">
+   <p>No te estoy pidiendo matrimonio hoy, ni quiero apresurar nada. Pero hay algo que tengo muy claro: cuando pienso en mi futuro, me gusta imaginarte en él.</p>
+   <p>Me imagino creciendo contigo, cumpliendo sueños, viajando, construyendo nuestro hogar, superando días difíciles y celebrando cada pequeño logro.</p>
+   <p>Quiero que algún día, cuando los dos estemos preparados, podamos dar ese paso tan bonito. Y aunque todavía no sea el momento de hacerte esa pregunta, sí quiero saber algo...</p>
+   <h2>¿Tú también te imaginas siendo mi esposa algún día? ❤️</h2>
+   <p><em>Sin prisas, sin presiones. Solo quiero saber si nuestros sueños también caminan hacia el mismo lugar.</em></p>
+   <div class="actions">
+    <button class="btn" onclick="futureAnswer('¡Sí! También me imagino ese futuro contigo. ❤️')">Sí, también me imagino ese futuro contigo ❤️</button>
+    <button class="btn secondary" onclick="futureAnswer('Quiero que lo construyamos juntos, paso a paso. 🥹')">Quiero que lo construyamos juntos 🥹</button>
+   </div>
+   <p id="futureAnswer" aria-live="polite"></p>
+  </div>
+  <h3>Te quiero en mi presente, pero también en mi futuro. ❤️</h3>
+  <div class="actions"><button class="btn secondary" onclick="go(7)">Volver</button><button class="btn" onclick="go(1)">Volver al inicio ↺</button></div>
+  <footer>Sin prisas. Un día a la vez. Siempre eligiéndonos.</footer>
+ </div>
+</section>
 
 <div class="lightbox" id="lightbox" onclick="closePhoto()"><button aria-label="Cerrar">×</button><img id="largePhoto" alt="Fotografía ampliada"></div>
 
 <script>
 // PERSONALIZA ESTOS DATOS:
 const CONFIG = {
-  tuNombre: "Tu nombre",
-  suNombre: "Su nombre",
-  fechaInicio: "2025-01-01", // Formato: AAAA-MM-DD
-  fechaTexto: "1 de enero de 2025"
+  tuNombre: "GEOVANNY",
+  suNombre: "ROXANA",
+  fechaInicio: "2022-06-14", // Formato: AAAA-MM-DD
+  fechaTexto: "14 de junio de 2022"
 };
 
 document.querySelectorAll('[data-her-name]').forEach(el=>el.textContent=CONFIG.suNombre);
@@ -187,8 +210,8 @@ document.getElementById('dateLabel').textContent=CONFIG.fechaTexto;
 function go(n){
   document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
   document.getElementById('page'+n).classList.add('active');
-  document.getElementById('pageCount').textContent=String(n).padStart(2,'0')+' / 07';
-  document.getElementById('progressBar').style.width=(n/7*100)+'%';
+  document.getElementById('pageCount').textContent=String(n).padStart(2,'0')+' / 08';
+  document.getElementById('progressBar').style.width=(n/8*100)+'%';
   window.scrollTo({top:0,behavior:'smooth'});
 }
 function updateCounter(){
@@ -210,9 +233,14 @@ function runAway(){
   b.textContent=['¿Segura? 🥺','Piénsalo 🙈','¡No me atrapas! 😂','Intenta otra vez 💗'][Math.floor(Math.random()*4)];
 }
 function sayYes(){
+  document.getElementById('futureNext').style.display='inline-block';
   document.getElementById('answer').innerHTML='¡Sabía que dirías que sí! 🥹❤️<br>Prometo seguir haciendo espacio para más aventuras, abrazos y recuerdos contigo. ¡Te quiero muchísimo!';
   document.getElementById('noBtn').style.display='none';
   for(let i=0;i<24;i++) setTimeout(createHeart,i*90);
+}
+function futureAnswer(message){
+  document.getElementById('futureAnswer').textContent=message+' Sigamos construyendo nuestra historia, sin correr y con mucho amor. ❤️';
+  for(let i=0;i<12;i++) setTimeout(createHeart,i*100);
 }
 function openPhoto(img){
   document.getElementById('largePhoto').src=img.src;
