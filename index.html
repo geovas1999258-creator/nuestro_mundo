@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nuestra Historia ❤️</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #ff758c 0%, #ff7eb3 100%);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: #333;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 30px 15px 60px;
+      overflow-x: hidden;
+    }
+
+    /* Pantalla inicial del sobre */
+    #intro {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 80vh;
+      text-align: center;
+    }
+    .hint {
+      color: #fff;
+      font-size: 1.2rem;
+      font-weight: bold;
+      margin-bottom: 25px;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.2);
+      animation: pulse 1.6s infinite;
+    }
+    @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.07); } }
+
+    .envelope {
+      position: relative;
+      width: 300px;
+      height: 200px;
+      background: #e63946;
+      border-radius: 0 0 12px 12px;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.25);
+      cursor: pointer;
+    }
+    .flap {
+      position: absolute;
+      top: 0; left: 0;
+      border-left: 150px solid transparent;
+      border-right: 150px solid transparent;
+      border-top: 115px solid #ff4d6d;
+      transform-origin: top;
+      transition: transform 0.6s ease;
+      z-index: 3;
+    }
+    .pocket {
+      position: absolute;
+      bottom: 0; left: 0;
+      border-left: 150px solid #f25c69;
+      border-right: 150px solid #f25c69;
+      border-bottom: 105px solid #e63946;
+      border-top: 95px solid transparent;
+      border-radius: 0 0 12px 12px;
+      z-index: 2;
+    }
+    .envelope.open .flap { transform: rotateX(180deg); z-index: 1; }
+
+    /* Contenido desplegado */
+    #contenido {
+      display: none;
+      max-width: 500px;
+      width: 100%;
+      animation: fadeIn 1s ease forwards;
+    }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+    .card {
+      background: rgba(255, 255, 255, 0.96);
+      border-radius: 18px;
+      padding: 25px 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+      text-align: center;
+    }
+    h1, h2 { color: #e63946; margin-bottom: 12px; }
+    p { line-height: 1.6; font-size: 1rem; margin-bottom: 12px; color: #444; }
+
+    /* Contador de tiempo */
+    .timer-box {
+      display: flex;
+      justify-content: space-around;
+      background: #fff0f3;
+      padding: 15px 10px;
+      border-radius: 12px;
+      margin-top: 10px;
+    }
+    .timer-item span {
+      display: block;
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: #e63946;
+    }
+    .timer-item small { font-size: 0.75rem; color: #666; }
+
+    /* Galería de fotos */
+    .gallery {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .gallery img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    /* Botones finales */
+    .btn-group {
+      position: relative;
+      height: 60px;
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      margin-top: 15px;
+    }
+    button {
+      padding: 12px 24px;
+      border: none;
+      border-radius: 25px;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+    #btnSi { background: #e63946; color: white; }
+    #btnNo { background: #ccc; color: #333; position: relative; }
+
+    .heart {
+      position: fixed;
+      bottom: -20px;
+      font-size: 22px;
+      animation: floatUp 4s linear forwards;
+      pointer-events: none;
+      z-index: 99;
+    }
+    @keyframes floatUp {
+      0% { transform: translateY(0); opacity: 1; }
+      100% { transform: translateY(-105vh); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- SOBRE INICIAL -->
+  <div id="intro">
+    <div class="hint">Toca el sobre para abrir tu sorpresa 💌</div>
+    <div class="envelope" id="envelope" onclick="abrirCarta()">
+      <div class="flap"></div>
+      <div class="pocket"></div>
+    </div>
+  </div>
+
+  <!-- CONTENIDO DESPLEGADO -->
+  <div id="contenido">
+    <!-- 1. CARTA PRINCIPAL -->
+    <div class="card">
+      <!-- 👉 EDITA AQUÍ EL TÍTULO -->
+      <h1>Para el amor de mi vida ❤️</h1>
+      
+      <!-- 👉 EDITA AQUÍ TU MENSAJE -->
+      <p>
+        Desde que llegaste a mi vida todo tiene más color. Quiero decirte que <strong>vamos a vivir un mundo entero juntos</strong>, lleno de aventuras, risas, metas cumplidas y momentos inolvidables.
+      </p>
+      <p>
+        No importa lo que pase, siempre quiero caminar de tu mano y seguir construyendo nuestra historia día a día.
+      </p>
+    </div>
+
+    <!-- 2. CONTADOR DE FECHA ESPECIAL -->
+    <div class="card">
+      <h2>Nuestro tiempo juntos ⏳</h2>
+      <!-- 👉 EDITA AQUÍ LA FECHA TEXTO -->
+      <p>Desde el <strong>14 de Febrero de 2024</strong>:</p>
+      <div class="timer-box">
+        <div class="timer-item"><span id="dias">0</span><small>Días</small></div>
+        <div class="timer-item"><span id="horas">0</span><small>Horas</small></div>
+        <div class="timer-item"><span id="minutos">0</span><small>Min</small></div>
+        <div class="timer-item"><span id="segundos">0</span><small>Seg</small></div>
+      </div>
+    </div>
+
+    <!-- 3. FOTOS JUNTOS -->
+    <div class="card">
+      <h2>Nuestros momentos 📸</h2>
+      <div class="gallery">
+        <!-- 👉 EDITA AQUÍ LOS NOMBRES DE TUS FOTOS (deben coincidir con los que subas a GitHub) -->
+        <img src="foto1.jpg" alt="Nosotros 1" />
+        <img src="foto2.jpg" alt="Nosotros 2" />
+      </div>
+    </div>
+
+    <!-- 4. PREGUNTA INTERACTIVA -->
+    <div class="card">
+      <h2>¿Seguimos escribiendo este mundo juntos? 🌎❤️</h2>
+      <div class="btn-group">
+        <button id="btnSi" onclick="acepto()">¡Sí, obvio! 💖</button>
+        <button id="btnNo" onmouseover="moverNo()" onclick="moverNo()">No 😢</button>
+      </div>
+      <p id="respuestaFinal" style="display:none; color:#e63946; font-weight:bold; margin-top:15px;">
+        ¡Sabía que dirías que sí! Te amo infinito 🥰✨
+      </p>
+    </div>
+  </div>
+
+  <script>
+    // 👉 EDITA AQUÍ TU FECHA REAL (Año, Mes-1, Día, Hora, Minuto)
+    // OJO: En JavaScript Enero = 0, Febrero = 1, Marzo = 2 ... Diciembre = 11
+    const fechaInicio = new Date(2024, 1, 14, 0, 0); 
+
+    function abrirCarta() {
+      document.getElementById('envelope').classList.add('open');
+      lanzarCorazones();
+      setTimeout(() => {
+        document.getElementById('intro').style.display = 'none';
+        document.getElementById('contenido').style.display = 'block';
+      }, 700);
+    }
+
+    function actualizarContador() {
+      const ahora = new Date();
+      const diff = ahora - fechaInicio;
+      const dias = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const horas = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const minutos = Math.floor((diff / 1000 / 60) % 60);
+      const segundos = Math.floor((diff / 1000) % 60);
+
+      document.getElementById('dias').textContent = dias;
+      document.getElementById('horas').textContent = horas;
+      document.getElementById('minutos').textContent = minutos;
+      document.getElementById('segundos').textContent = segundos;
+    }
+    setInterval(actualizarContador, 1000);
+    actualizarContador();
+
+    function moverNo() {
+      const btn = document.getElementById('btnNo');
+      const x = Math.random() * 160 - 80;
+      const y = Math.random() * 120 - 60;
+      btn.style.transform = `translate(${x}px, ${y}px)`;
+    }
+
+    function acepto() {
+      document.getElementById('respuestaFinal').style.display = 'block';
+      document.getElementById('btnNo').style.display = 'none';
+      lanzarCorazones();
+    }
+
+    function lanzarCorazones() {
+      const emojis = ['❤️', '💖', '🌎', '✨', '💕'];
+      for (let i = 0; i < 35; i++) {
+        setTimeout(() => {
+          const h = document.createElement('div');
+          h.className = 'heart';
+          h.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+          h.style.left = Math.random() * 100 + 'vw';
+          h.style.animationDuration = (Math.random() * 2 + 2.5) + 's';
+          document.body.appendChild(h);
+          setTimeout(() => h.remove(), 4500);
+        }, i * 120);
+      }
+    }
+  </script>
+</body>
+</html>
