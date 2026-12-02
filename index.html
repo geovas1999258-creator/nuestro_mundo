@@ -3,36 +3,77 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Nuestra Historia ❤️</title>
+  <title>Nuestra Historia por Capítulos 💍🌎</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       min-height: 100vh;
-      background: linear-gradient(135deg, #ff758c 0%, #ff7eb3 100%);
+      background: linear-gradient(135deg, #ff758c 0%, #ff7eb3 50%, #fad0c4 100%);
       font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
       color: #333;
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 30px 15px 60px;
-      overflow-x: hidden;
+      justify-content: center;
+      padding: 20px 15px;
+      overflow: hidden;
     }
 
-    /* Pantalla inicial del sobre */
-    #intro {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      min-height: 80vh;
+    /* BARRA DE PROGRESO SUPERIOR */
+    .progress-container {
+      position: fixed;
+      top: 15px;
+      width: 90%;
+      max-width: 480px;
+      display: none;
+      gap: 6px;
+      z-index: 50;
+    }
+    .progress-bar {
+      flex: 1;
+      height: 5px;
+      background: rgba(255, 255, 255, 0.4);
+      border-radius: 10px;
+      transition: background 0.4s;
+    }
+    .progress-bar.active { background: #fff; box-shadow: 0 0 8px rgba(255,255,255,0.8); }
+
+    /* SISTEMA DE PÁGINAS CON TRANSICIÓN */
+    .page {
+      display: none;
+      width: 100%;
+      max-width: 480px;
+      background: rgba(255, 255, 255, 0.96);
+      border-radius: 24px;
+      padding: 28px 22px;
+      box-shadow: 0 18px 45px rgba(0,0,0,0.18);
       text-align: center;
+      max-height: 84vh;
+      overflow-y: auto;
+    }
+
+    .page.active {
+      display: block;
+      animation: slideIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateX(45px) scale(0.97); }
+      to { opacity: 1; transform: translateX(0) scale(1); }
+    }
+
+    /* PORTADA (PÁGINA 0 - SOBRE) */
+    #page-0 {
+      background: transparent;
+      box-shadow: none;
+      overflow: visible;
     }
     .hint {
       color: #fff;
-      font-size: 1.2rem;
+      font-size: 1.25rem;
       font-weight: bold;
       margin-bottom: 25px;
-      text-shadow: 0 2px 8px rgba(0,0,0,0.2);
+      text-shadow: 0 2px 10px rgba(0,0,0,0.2);
       animation: pulse 1.6s infinite;
     }
     @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.07); } }
@@ -41,10 +82,11 @@
       position: relative;
       width: 300px;
       height: 200px;
-      background: #e63946;
-      border-radius: 0 0 12px 12px;
-      box-shadow: 0 15px 35px rgba(0,0,0,0.25);
+      background: #d62828;
+      border-radius: 0 0 14px 14px;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.25);
       cursor: pointer;
+      margin: 0 auto;
     }
     .flap {
       position: absolute;
@@ -59,92 +101,134 @@
     .pocket {
       position: absolute;
       bottom: 0; left: 0;
-      border-left: 150px solid #f25c69;
-      border-right: 150px solid #f25c69;
-      border-bottom: 105px solid #e63946;
+      border-left: 150px solid #e63946;
+      border-right: 150px solid #e63946;
+      border-bottom: 105px solid #d62828;
       border-top: 95px solid transparent;
-      border-radius: 0 0 12px 12px;
+      border-radius: 0 0 14px 14px;
       z-index: 2;
     }
     .envelope.open .flap { transform: rotateX(180deg); z-index: 1; }
 
-    /* Contenido desplegado */
-    #contenido {
-      display: none;
-      max-width: 500px;
-      width: 100%;
-      animation: fadeIn 1s ease forwards;
+    /* TIPOGRAFÍA Y DETALLES */
+    .chapter-tag {
+      display: inline-block;
+      background: #ffe5ec;
+      color: #d62828;
+      font-size: 0.8rem;
+      font-weight: bold;
+      padding: 4px 12px;
+      border-radius: 20px;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
     }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+    h1 { color: #d62828; font-size: 1.6rem; margin-bottom: 12px; }
+    p { line-height: 1.6; font-size: 1rem; margin-bottom: 14px; color: #444; }
+    .highlight { color: #d62828; font-weight: bold; }
 
-    .card {
-      background: rgba(255, 255, 255, 0.96);
-      border-radius: 18px;
-      padding: 25px 20px;
-      margin-bottom: 20px;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.15);
-      text-align: center;
-    }
-    h1, h2 { color: #e63946; margin-bottom: 12px; }
-    p { line-height: 1.6; font-size: 1rem; margin-bottom: 12px; color: #444; }
-
-    /* Contador de tiempo */
+    /* CONTADOR */
     .timer-box {
       display: flex;
       justify-content: space-around;
       background: #fff0f3;
-      padding: 15px 10px;
-      border-radius: 12px;
-      margin-top: 10px;
+      padding: 14px 8px;
+      border-radius: 14px;
+      margin: 14px 0;
     }
-    .timer-item span {
-      display: block;
-      font-size: 1.5rem;
-      font-weight: bold;
-      color: #e63946;
-    }
+    .timer-item span { display: block; font-size: 1.45rem; font-weight: bold; color: #d62828; }
     .timer-item small { font-size: 0.75rem; color: #666; }
 
-    /* Galería de fotos */
+    /* FOTOS TIPO POLAROID */
     .gallery {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-top: 12px;
+      gap: 12px;
+      margin: 12px 0;
     }
-    .gallery img {
-      width: 100%;
-      height: 180px;
-      object-fit: cover;
+    .photo-card {
+      background: #fff;
+      padding: 6px 6px 10px;
       border-radius: 12px;
-      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+    }
+    .photo-card img {
+      width: 100%;
+      height: 145px;
+      object-fit: cover;
+      border-radius: 8px;
+      display: block;
+    }
+    .photo-card span {
+      display: block;
+      margin-top: 6px;
+      font-size: 0.8rem;
+      color: #555;
+      font-style: italic;
+    }
+    .single-photo img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      border-radius: 14px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+      margin-bottom: 12px;
     }
 
-    /* Botones finales */
+    /* LISTA DE SUEÑOS */
+    .bucket-list { text-align: left; margin: 12px 0; }
+    .bucket-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #fff8f9;
+      padding: 10px 12px;
+      border-radius: 12px;
+      margin-bottom: 8px;
+      cursor: pointer;
+      border: 1px solid #ffd6de;
+      font-size: 0.92rem;
+    }
+    .bucket-item.checked { background: #ffe5ec; text-decoration: line-through; color: #888; }
+    .bucket-item input { transform: scale(1.2); accent-color: #d62828; }
+
+    /* BOTONES DE NAVEGACIÓN ENTRE PÁGINAS */
+    .nav-buttons {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 18px;
+    }
+    .btn-nav {
+      flex: 1;
+      padding: 12px 16px;
+      border: none;
+      border-radius: 25px;
+      font-size: 0.95rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+    .btn-prev { background: #f1f1f1; color: #555; }
+    .btn-next { background: #d62828; color: #fff; box-shadow: 0 4px 12px rgba(214,40,40,0.3); }
+    .btn-nav:active { transform: scale(0.96); }
+
+    /* BOTONES FINALES */
     .btn-group {
       position: relative;
       height: 60px;
       display: flex;
       justify-content: center;
-      gap: 15px;
-      margin-top: 15px;
+      gap: 14px;
+      margin-top: 14px;
     }
-    button {
-      padding: 12px 24px;
-      border: none;
-      border-radius: 25px;
-      font-size: 1rem;
-      font-weight: bold;
-      cursor: pointer;
-      transition: transform 0.2s;
-    }
-    #btnSi { background: #e63946; color: white; }
-    #btnNo { background: #ccc; color: #333; position: relative; }
+    #btnSi { background: #d62828; color: white; padding: 12px 24px; border: none; border-radius: 25px; font-weight: bold; cursor: pointer; }
+    #btnNo { background: #ddd; color: #333; padding: 12px 24px; border: none; border-radius: 25px; font-weight: bold; cursor: pointer; position: relative; }
 
     .heart {
       position: fixed;
       bottom: -20px;
-      font-size: 22px;
+      font-size: 24px;
       animation: floatUp 4s linear forwards;
       pointer-events: none;
       z-index: 99;
@@ -157,124 +241,84 @@
 </head>
 <body>
 
-  <!-- SOBRE INICIAL -->
-  <div id="intro">
-    <div class="hint">Toca el sobre para abrir tu sorpresa 💌</div>
-    <div class="envelope" id="envelope" onclick="abrirCarta()">
+  <!-- BARRA DE PROGRESO (TIPO HISTORIAS) -->
+  <div class="progress-container" id="progressContainer">
+    <div class="progress-bar" id="bar-1"></div>
+    <div class="progress-bar" id="bar-2"></div>
+    <div class="progress-bar" id="bar-3"></div>
+    <div class="progress-bar" id="bar-4"></div>
+    <div class="progress-bar" id="bar-5"></div>
+  </div>
+
+  <!-- PÁGINA 0: EL SOBRE -->
+  <div class="page active" id="page-0">
+    <div class="hint">Para mi futura esposa... Toca el sobre 💌💍</div>
+    <div class="envelope" id="envelope" onclick="abrirLibro()">
       <div class="flap"></div>
       <div class="pocket"></div>
     </div>
   </div>
 
-  <!-- CONTENIDO DESPLEGADO -->
-  <div id="contenido">
-    <!-- 1. CARTA PRINCIPAL -->
-    <div class="card">
-      <!-- 👉 EDITA AQUÍ EL TÍTULO -->
-      <h1>Para el amor de mi vida ❤️</h1>
-      
-      <!-- 👉 EDITA AQUÍ TU MENSAJE -->
-      <p>
-        Desde que llegaste a mi vida todo tiene más color. Quiero decirte que <strong>vamos a vivir un mundo entero juntos</strong>, lleno de aventuras, risas, metas cumplidas y momentos inolvidables.
-      </p>
-      <p>
-        No importa lo que pase, siempre quiero caminar de tu mano y seguir construyendo nuestra historia día a día.
-      </p>
+  <!-- PÁGINA 1: NUESTRO COMIENZO -->
+  <div class="page" id="page-1">
+    <span class="chapter-tag">Capítulo 1 • El Inicio</span>
+    <h1>Donde todo comenzó ❤️</h1>
+    <div class="single-photo">
+      <!-- 👉 SUBE foto1.jpg -->
+      <img src="foto1.jpg" alt="Nuestro inicio" />
     </div>
-
-    <!-- 2. CONTADOR DE FECHA ESPECIAL -->
-    <div class="card">
-      <h2>Nuestro tiempo juntos ⏳</h2>
-      <!-- 👉 EDITA AQUÍ LA FECHA TEXTO -->
-      <p>Desde el <strong>14 de Febrero de 2024</strong>:</p>
-      <div class="timer-box">
-        <div class="timer-item"><span id="dias">0</span><small>Días</small></div>
-        <div class="timer-item"><span id="horas">0</span><small>Horas</small></div>
-        <div class="timer-item"><span id="minutos">0</span><small>Min</small></div>
-        <div class="timer-item"><span id="segundos">0</span><small>Seg</small></div>
-      </div>
+    <p>
+      Desde el día en que nuestros caminos se cruzaron, mi vida cambió por completo. Cada segundo a tu lado ha valido oro.
+    </p>
+    <!-- 👉 EDITA AQUÍ LA FECHA EN QUE EMPEZARON -->
+    <p style="font-size:0.9rem; color:#666;">Llevamos sumando momentos desde el <strong>14 de Febrero de 2024</strong>:</p>
+    <div class="timer-box">
+      <div class="timer-item"><span id="dias">0</span><small>Días</small></div>
+      <div class="timer-item"><span id="horas">0</span><small>Horas</small></div>
+      <div class="timer-item"><span id="minutos">0</span><small>Min</small></div>
+      <div class="timer-item"><span id="segundos">0</span><small>Seg</small></div>
     </div>
-
-    <!-- 3. FOTOS JUNTOS -->
-    <div class="card">
-      <h2>Nuestros momentos 📸</h2>
-      <div class="gallery">
-        <!-- 👉 EDITA AQUÍ LOS NOMBRES DE TUS FOTOS (deben coincidir con los que subas a GitHub) -->
-        <img src="foto1.jpg" alt="Nosotros 1" />
-        <img src="foto2.jpg" alt="Nosotros 2" />
-      </div>
-    </div>
-
-    <!-- 4. PREGUNTA INTERACTIVA -->
-    <div class="card">
-      <h2>¿Seguimos escribiendo este mundo juntos? 🌎❤️</h2>
-      <div class="btn-group">
-        <button id="btnSi" onclick="acepto()">¡Sí, obvio! 💖</button>
-        <button id="btnNo" onmouseover="moverNo()" onclick="moverNo()">No 😢</button>
-      </div>
-      <p id="respuestaFinal" style="display:none; color:#e63946; font-weight:bold; margin-top:15px;">
-        ¡Sabía que dirías que sí! Te amo infinito 🥰✨
-      </p>
+    <div class="nav-buttons">
+      <button class="btn-nav btn-next" onclick="irAPagina(2)">Siguiente capítulo ➡️</button>
     </div>
   </div>
 
-  <script>
-    // 👉 EDITA AQUÍ TU FECHA REAL (Año, Mes-1, Día, Hora, Minuto)
-    // OJO: En JavaScript Enero = 0, Febrero = 1, Marzo = 2 ... Diciembre = 11
-    const fechaInicio = new Date(2024, 1, 14, 0, 0); 
+  <!-- PÁGINA 2: NUESTROS MOMENTOS FAVORITOS -->
+  <div class="page" id="page-2">
+    <span class="chapter-tag">Capítulo 2 • Recuerdos</span>
+    <h1>Nuestros mejores momentos 📸</h1>
+    <p>Cada foto guarda una risa, un abrazo y la certeza de que contigo soy feliz.</p>
+    <div class="gallery">
+      <!-- 👉 SUBE foto2.jpg, foto3.jpg, foto4.jpg, foto5.jpg -->
+      <div class="photo-card">
+        <img src="foto2.jpg" alt="Momento 1" />
+        <span>Tu sonrisa hermosa 😍</span>
+      </div>
+      <div class="photo-card">
+        <img src="foto3.jpg" alt="Momento 2" />
+        <span>Nuestras salidas 🚗✨</span>
+      </div>
+      <div class="photo-card">
+        <img src="foto4.jpg" alt="Momento 3" />
+        <span>Siempre juntos 🤝❤️</span>
+      </div>
+      <div class="photo-card">
+        <img src="foto5.jpg" alt="Momento 4" />
+        <span>Mi lugar favorito 🥰</span>
+      </div>
+    </div>
+    <div class="nav-buttons">
+      <button class="btn-nav btn-prev" onclick="irAPagina(1)">⬅️ Atrás</button>
+      <button class="btn-nav btn-next" onclick="irAPagina(3)">Continuar ➡️</button>
+    </div>
+  </div>
 
-    function abrirCarta() {
-      document.getElementById('envelope').classList.add('open');
-      lanzarCorazones();
-      setTimeout(() => {
-        document.getElementById('intro').style.display = 'none';
-        document.getElementById('contenido').style.display = 'block';
-      }, 700);
-    }
-
-    function actualizarContador() {
-      const ahora = new Date();
-      const diff = ahora - fechaInicio;
-      const dias = Math.floor(diff / (1000 * 60 * 60 * 24));
-      const horas = Math.floor((diff / (1000 * 60 * 60)) % 24);
-      const minutos = Math.floor((diff / 1000 / 60) % 60);
-      const segundos = Math.floor((diff / 1000) % 60);
-
-      document.getElementById('dias').textContent = dias;
-      document.getElementById('horas').textContent = horas;
-      document.getElementById('minutos').textContent = minutos;
-      document.getElementById('segundos').textContent = segundos;
-    }
-    setInterval(actualizarContador, 1000);
-    actualizarContador();
-
-    function moverNo() {
-      const btn = document.getElementById('btnNo');
-      const x = Math.random() * 160 - 80;
-      const y = Math.random() * 120 - 60;
-      btn.style.transform = `translate(${x}px, ${y}px)`;
-    }
-
-    function acepto() {
-      document.getElementById('respuestaFinal').style.display = 'block';
-      document.getElementById('btnNo').style.display = 'none';
-      lanzarCorazones();
-    }
-
-    function lanzarCorazones() {
-      const emojis = ['❤️', '💖', '🌎', '✨', '💕'];
-      for (let i = 0; i < 35; i++) {
-        setTimeout(() => {
-          const h = document.createElement('div');
-          h.className = 'heart';
-          h.textContent = emojis[Math.floor(Math.random() * emojis.length)];
-          h.style.left = Math.random() * 100 + 'vw';
-          h.style.animationDuration = (Math.random() * 2 + 2.5) + 's';
-          document.body.appendChild(h);
-          setTimeout(() => h.remove(), 4500);
-        }, i * 120);
-      }
-    }
-  </script>
-</body>
-</html>
+  <!-- PÁGINA 3: NUESTRA BODA -->
+  <div class="page" id="page-3">
+    <span class="chapter-tag">Capítulo 3 • El Gran Paso</span>
+    <h1>¡Ya mismo nos casamos! 💍🥂</h1>
+    <div class="single-photo">
+      <!-- 👉 SUBE foto6.jpg -->
+      <img src="foto6.jpg" alt="Rumbo al altar" />
+    </div>
+    <p>
