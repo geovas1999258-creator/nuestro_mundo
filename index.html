@@ -18,7 +18,6 @@ body {
     min-height: 100vh;
 }
 
-/* BARRA DE PROGRESO SUPERIOR */
 .progress-wrap {
     position: fixed;
     top: 12px;
@@ -119,7 +118,6 @@ button.sec { background: #fff; color: #c04f78; border: 1px solid #f3c1d1; box-sh
     margin: 16px auto;
 }
 
-/* GALERÍA POLAROID */
 .gallery {
     display: flex;
     flex-wrap: wrap;
@@ -172,7 +170,6 @@ button.sec { background: #fff; color: #c04f78; border: 1px solid #f3c1d1; box-sh
 }
 @keyframes latido { 50% { transform: scale(1.18); } }
 
-/* LISTA INTERACTIVA DE SUEÑOS */
 .dream {
     background: #fff8fa;
     border: 1px solid #f7d1de;
@@ -210,7 +207,6 @@ footer { color: #b17a8e; margin-top: 28px; font-size: 13px; }
 
 <body>
 
-<!-- BARRA DE PROGRESO -->
 <div class="progress-wrap">
     <div class="p-dot active" id="d1"></div>
     <div class="p-dot" id="d2"></div>
@@ -221,7 +217,7 @@ footer { color: #b17a8e; margin-top: 28px; font-size: 13px; }
     <div class="p-dot" id="d7"></div>
 </div>
 
-<!-- PÁGINA 1: PORTADA -->
+<!-- PÁGINA 1 -->
 <section class="page active" id="p1">
     <div class="heart">💌</div>
     <span class="tag">Para mi futura esposa</span>
@@ -230,12 +226,12 @@ footer { color: #b17a8e; margin-top: 28px; font-size: 13px; }
         He preparado este pequeño rincón para guardar nuestra historia, los recuerdos que ya construimos y <span class="highlight">toda la vida que nos espera juntos</span>.
     </p>
     <div class="btn-group">
-        <button onclick="ir(2)">Abrir nuestra historia ✨</button>
+        <button data-go="2">Abrir nuestra historia ✨</button>
     </div>
     <footer>Hecho con todo mi corazón para ti ❤️</footer>
 </section>
 
-<!-- PÁGINA 2: EL COMIENZO -->
+<!-- PÁGINA 2 -->
 <section class="page" id="p2">
     <span class="tag">Capítulo 1 • El Inicio</span>
     <h2>Donde todo comenzó</h2>
@@ -244,12 +240,12 @@ footer { color: #b17a8e; margin-top: 28px; font-size: 13px; }
         Quién diría que desde el primer momento te convertirías en mi persona favorita, mi paz y mi compañera de vida. Si volviera a empezar, <span class="highlight">te elegiría mil veces más</span>.
     </p>
     <div class="btn-group">
-        <button class="sec" onclick="ir(1)">⬅️ Atrás</button>
-        <button onclick="ir(3)">Continuar ❤️ ➡️</button>
+        <button class="sec" data-go="1">⬅️ Atrás</button>
+        <button data-go="3">Continuar ❤️ ➡️</button>
     </div>
 </section>
 
-<!-- PÁGINA 3: GALERÍA POLAROID -->
+<!-- PÁGINA 3 -->
 <section class="page" id="p3">
     <span class="tag">Capítulo 2 • Recuerdos</span>
     <h2>Nuestros momentos 📸</h2>
@@ -263,12 +259,12 @@ footer { color: #b17a8e; margin-top: 28px; font-size: 13px; }
     </div>
 
     <div class="btn-group">
-        <button class="sec" onclick="ir(2)">⬅️ Atrás</button>
-        <button onclick="ir(4)">Seguir 💕 ➡️</button>
+        <button class="sec" data-go="2">⬅️ Atrás</button>
+        <button data-go="4">Seguir 💕 ➡️</button>
     </div>
 </section>
 
-<!-- PÁGINA 4: CONTADOR DE TIEMPO -->
+<!-- PÁGINA 4 -->
 <section class="page" id="p4">
     <span class="tag">Capítulo 3 • Nuestro Tiempo</span>
     <h2>Cada segundo a tu lado ⏳</h2>
@@ -280,12 +276,12 @@ footer { color: #b17a8e; margin-top: 28px; font-size: 13px; }
         </p>
     </div>
     <div class="btn-group">
-        <button class="sec" onclick="ir(3)">⬅️ Atrás</button>
-        <button onclick="ir(5)">Continuar ❤️ ➡️</button>
+        <button class="sec" data-go="3">⬅️ Atrás</button>
+        <button data-go="5">Continuar ❤️ ➡️</button>
     </div>
 </section>
 
-<!-- PÁGINA 5: NUESTRA BODA -->
+<!-- PÁGINA 5 -->
 <section class="page" id="p5">
     <span class="tag">Capítulo 4 • El Gran Paso</span>
     <h2>¡Ya mismo nos casamos! 💍🥂</h2>
@@ -299,12 +295,12 @@ footer { color: #b17a8e; margin-top: 28px; font-size: 13px; }
         </p>
     </div>
     <div class="btn-group">
-        <button class="sec" onclick="ir(4)">⬅️ Atrás</button>
-        <button onclick="ir(6)">Lo que nos espera ➡️</button>
+        <button class="sec" data-go="4">⬅️ Atrás</button>
+        <button data-go="6">Lo que nos espera ➡️</button>
     </div>
 </section>
 
-<!-- PÁGINA 6: PERDERNOS POR EL MUNDO -->
+<!-- PÁGINA 6 -->
 <section class="page" id="p6">
     <span class="tag">Capítulo 5 • Nuestro Futuro</span>
     <h2>Perdernos por el mundo de tu mano 🌎✈️</h2>
@@ -316,23 +312,34 @@ footer { color: #b17a8e; margin-top: 28px; font-size: 13px; }
 
     <div class="card">
         <p>Nuestra historia apenas empieza. Toca cada sueño para marcarlo juntos:</p>
-        <div class="dream done" onclick="marcar(this)">💍 Casarnos y celebrar nuestro amor</div>
-        <div class="dream" onclick="marcar(this)">✈️ Viajar y perdernos por el mundo de tu mano</div>
-        <div class="dream" onclick="marcar(this)">🏡 Construir nuestro propio hogar lleno de paz</div>
-        <div class="dream" onclick="marcar(this)">📸 Llenar mil álbumes con nuevas aventuras</div>
-        <div class="dream" onclick="marcar(this)">👵👴 Llegar a viejitos tomados de la mano</div>
+        <div class="dream done">💍 Casarnos y celebrar nuestro amor</div>
+        <div class="dream">✈️ Viajar y perdernos por el mundo de tu mano</div>
+        <div class="dream">🏡 Construir nuestro propio hogar lleno de paz</div>
+        <div class="dream">📸 Llenar mil álbumes con nuevas aventuras</div>
+        <div class="dream">👵👴 Llegar a viejitos tomados de la mano</div>
     </div>
 
     <div class="btn-group">
-        <button class="sec" onclick="ir(5)">⬅️ Atrás</button>
-        <button onclick="ir(7)">Última página 💗 ➡️</button>
+        <button class="sec" data-go="5">⬅️ Atrás</button>
+        <button data-go="7">Última página 💗 ➡️</button>
     </div>
 </section>
 
-<!-- PÁGINA 7: FINAL -->
+<!-- PÁGINA 7 -->
 <section class="page" id="p7">
     <div class="heart">💍</div>
     <span class="tag">Por Siempre</span>
     <h1>¿Lista para casarnos y recorrer el mundo juntos?</h1>
 
     <p style="font-family: 'Playfair Display', serif; font-size: 1.35rem; color: #c04f78;">
+        "Contigo quiero todos los días, todos los viajes y toda la vida."
+    </p>
+
+    <div class="card">
+        <div class="btn-group">
+            <button id="btnAceptar">¡Sí, mil veces sí! 💖</button>
+            <button class="sec" id="btnNo">No 😢</button>
+        </div>
+        <p id="respuesta" style="margin-top: 15px; font-weight: 600; color: #c04f78;"></p>
+    </div>
+
