@@ -67,6 +67,7 @@
       background: transparent;
       box-shadow: none;
       overflow: visible;
+      cursor: pointer;
     }
     .hint {
       color: #fff;
@@ -97,6 +98,7 @@
       transform-origin: top;
       transition: transform 0.6s ease;
       z-index: 3;
+      pointer-events: none;
     }
     .pocket {
       position: absolute;
@@ -107,6 +109,7 @@
       border-top: 95px solid transparent;
       border-radius: 0 0 14px 14px;
       z-index: 2;
+      pointer-events: none;
     }
     .envelope.open .flap { transform: rotateX(180deg); z-index: 1; }
 
@@ -251,9 +254,9 @@
   </div>
 
   <!-- PÁGINA 0: EL SOBRE -->
-  <div class="page active" id="page-0">
+  <div class="page active" id="page-0" onclick="abrirLibro()">
     <div class="hint">Para mi futura esposa... Toca el sobre 💌💍</div>
-    <div class="envelope" id="envelope" onclick="abrirLibro()">
+    <div class="envelope" id="envelope">
       <div class="flap"></div>
       <div class="pocket"></div>
     </div>
@@ -264,13 +267,11 @@
     <span class="chapter-tag">Capítulo 1 • El Inicio</span>
     <h1>Donde todo comenzó ❤️</h1>
     <div class="single-photo">
-      <!-- 👉 SUBE foto1.jpg -->
       <img src="foto1.jpg" alt="Nuestro inicio" />
     </div>
     <p>
       Desde el día en que nuestros caminos se cruzaron, mi vida cambió por completo. Cada segundo a tu lado ha valido oro.
     </p>
-    <!-- 👉 EDITA AQUÍ LA FECHA EN QUE EMPEZARON -->
     <p style="font-size:0.9rem; color:#666;">Llevamos sumando momentos desde el <strong>14 de Febrero de 2024</strong>:</p>
     <div class="timer-box">
       <div class="timer-item"><span id="dias">0</span><small>Días</small></div>
@@ -289,7 +290,6 @@
     <h1>Nuestros mejores momentos 📸</h1>
     <p>Cada foto guarda una risa, un abrazo y la certeza de que contigo soy feliz.</p>
     <div class="gallery">
-      <!-- 👉 SUBE foto2.jpg, foto3.jpg, foto4.jpg, foto5.jpg -->
       <div class="photo-card">
         <img src="foto2.jpg" alt="Momento 1" />
         <span>Tu sonrisa hermosa 😍</span>
@@ -318,7 +318,9 @@
     <span class="chapter-tag">Capítulo 3 • El Gran Paso</span>
     <h1>¡Ya mismo nos casamos! 💍🥂</h1>
     <div class="single-photo">
-      <!-- 👉 SUBE foto6.jpg -->
       <img src="foto6.jpg" alt="Rumbo al altar" />
     </div>
+    <p>
+      Mirar hacia atrás me emociona, pero mirar hacia adelante contigo me llena el alma. <span class="highlight">Ya mismo nos vamos a casar</span> y no puedo esperar para verte caminar hacia mí y decir <em>"Sí, acepto"</em>.
+    </p>
     <p>
